@@ -1,6 +1,6 @@
 name: circle_nav_bar
 description: A package provides an easy way to make circle button nav bar in Flutter project
-version: 2.2.0
+version: 2.3.0
 homepage: https://github.com/111coding/circle_nav_bar
 
 environment:
@@ -14,5 +14,3 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-
-flutter:

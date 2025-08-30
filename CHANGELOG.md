@@ -1,3 +1,6 @@
+## 2.3.0
+RTL support
+
 ## 2.2.0
 Now User Can Add Levels
 Active and inactive levels TextStyle are available
