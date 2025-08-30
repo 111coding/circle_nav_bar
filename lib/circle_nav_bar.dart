@@ -199,13 +199,19 @@ class _CircleNavBarState extends State<CircleNavBar>
     tabAc = AnimationController(
         vsync: this,
         duration: Duration(milliseconds: widget.tabDurationMillSec))
-      ..addListener(() => setState(() {}))
-      ..value = getPosition(widget.activeIndex);
+      ..addListener(() => setState(() {}));
     activeIconAc = AnimationController(
         vsync: this,
         duration: Duration(milliseconds: widget.iconDurationMillSec))
       ..addListener(() => setState(() {}))
       ..value = 1;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final bool isRTL = Directionality.of(context) == TextDirection.rtl;
+    tabAc.value = getPosition(widget.activeIndex, isRTL: isRTL);
   }
 
   @override
@@ -215,15 +221,19 @@ class _CircleNavBarState extends State<CircleNavBar>
   }
 
   void _animation() {
-    final nextPosition = getPosition(widget.activeIndex);
+    final bool isRTL = Directionality.of(context) == TextDirection.rtl;
+    final nextPosition = getPosition(widget.activeIndex, isRTL: isRTL);
     tabAc.stop();
     tabAc.animateTo(nextPosition, curve: widget.tabCurve);
     activeIconAc.reset();
     activeIconAc.animateTo(1, curve: widget.iconCurve);
   }
 
-  double getPosition(int i) {
+  double getPosition(int i, {bool isRTL = false}) {
     int itemCnt = widget.activeIcons.length;
+    if (isRTL) {
+      i = itemCnt - 1 - i;
+    }
     return i / itemCnt + (1 / itemCnt) / 2;
   }
 
